@@ -8,10 +8,14 @@ Minimal arcadesolutions.in backend: exactly the requests the ArcadeOT desktop ap
   POST /api/v1/readings     batch of sensor readings    -> stored (duplicates ignored)
   WS   /api/ws/live         live "reading" / "plc_status" frames from the desktop app
 
+and, for the web page in static/index.html (served at "/"):
+  GET  /api/v1/plant                      the signed-in site's plant, PLCs, sensors and latest values
+  GET  /api/v1/sensors/{id}/readings      recent readings of one sensor
+
 Run:   pip install -r requirements.txt
        python create_site.py <site-id>              (creates a login; asks for the password)
        uvicorn main:app --host 127.0.0.1 --port 9000
-Put it behind HTTPS (nginx / Caddy) at https://arcadesolutions.in/api; the WebSocket needs the Upgrade headers passed through.
+Put it behind HTTPS (nginx / Caddy); the WebSocket needs the Upgrade headers passed through.
 """
 import asyncio
 import hashlib
@@ -25,10 +29,13 @@ from contextlib import asynccontextmanager, contextmanager
 from pathlib import Path
 from typing import Optional
 
-from fastapi import APIRouter, Depends, FastAPI, Header, HTTPException, WebSocket, WebSocketDisconnect
+from fastapi import APIRouter, Depends, FastAPI, Header, HTTPException, Query, Request, WebSocket, WebSocketDisconnect
+from fastapi.responses import FileResponse
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
-DB_PATH = os.getenv("ARCADE_WEB_DB", str(Path(__file__).with_name("arcadeweb.db")))
+# default: ~/.arcadeweb/arcadeweb.db (created automatically, always writable by the user running the server)
+DB_PATH = os.getenv("ARCADE_WEB_DB", str(Path.home() / ".arcadeweb" / "arcadeweb.db"))
+STATIC_DIR = Path(__file__).with_name("static")
 ACCESS_SECONDS = 900                    # the desktop app refreshes 30 s before this runs out
 REFRESH_SECONDS = 30 * 24 * 3600
 
@@ -65,6 +72,7 @@ def db():
 
 
 def init_db():
+    Path(DB_PATH).parent.mkdir(parents=True, exist_ok=True)
     with db() as con:
         con.execute("PRAGMA journal_mode=WAL")
         con.executescript(SCHEMA)
@@ -201,13 +209,25 @@ def store_readings(con, site_id: int, readings: list) -> None:
 router = APIRouter(prefix="/api")
 
 
+_failures: dict = {}                    # (client ip, username) -> [failed attempts, window start]
+MAX_FAILURES, WINDOW = 5, 600           # 5 wrong passwords per 10 minutes, per client and username
+
+
 @router.post("/auth/login")
-def login(body: LoginBody):
+def login(body: LoginBody, request: Request):
+    key = (request.client.host if request.client else "", body.username.lower())
+    count, started = _failures.get(key, (0, 0.0))
+    if time.time() - started > WINDOW:
+        count = 0
+    if count >= MAX_FAILURES:
+        raise HTTPException(status_code=429, detail="Too many failed logins. Try again in a few minutes.")
     with db() as con:
         site = con.execute("SELECT id, password_hash FROM sites WHERE username=?", (body.username,)).fetchone()
         valid = verify_password(body.password, site["password_hash"] if site else _DUMMY_HASH)
         if not site or not valid:
+            _failures[key] = (count + 1, started if count else time.time())
             raise HTTPException(status_code=401, detail="Invalid username or password")
+        _failures.pop(key, None)
         return issue_tokens(con, site["id"], body.device_id)
 
 
@@ -256,6 +276,39 @@ def post_readings(body: ReadingsBody, site_id: int = Depends(current_site)):
     return {"ok": True, "received": len(body.readings)}
 
 
+@router.get("/v1/plant")
+def get_plant(site_id: int = Depends(current_site)):
+    """The signed-in site's plant with each PLC's status and each sensor's latest reading (for the web page)."""
+    with db() as con:
+        project = con.execute("SELECT * FROM projects WHERE site_id=? ORDER BY rowid LIMIT 1", (site_id,)).fetchone()
+        status = {r["plc_id"]: r for r in con.execute("SELECT * FROM plc_status WHERE site_id=?", (site_id,))}
+        plcs = []
+        for plc in con.execute("SELECT * FROM plcs WHERE site_id=? ORDER BY config_id, plc_name", (site_id,)).fetchall():
+            sensors, newest = [], None
+            for s in con.execute("SELECT * FROM sensors WHERE site_id=? AND plc_id=? ORDER BY CAST(memory_address AS INTEGER)",
+                                 (site_id, plc["id"])).fetchall():
+                last = con.execute("SELECT value, timestamp FROM readings WHERE site_id=? AND sensor_id=? "
+                                   "ORDER BY timestamp DESC LIMIT 1", (site_id, s["id"])).fetchone()
+                newest = max(newest or "", last["timestamp"]) if last else newest
+                sensors.append({"id": s["id"], "sensor_name": s["sensor_name"], "sensor_type": s["sensor_type"],
+                                "memory_address": s["memory_address"], "unit": s["unit"],
+                                "value": last["value"] if last else None, "timestamp": last["timestamp"] if last else None})
+            plcs.append({"id": plc["id"], "plc_name": plc["plc_name"], "config_id": plc["config_id"], "plc_type": plc["plc_type"],
+                         "host": plc["host"], "enabled": bool(plc["enabled"]),
+                         "status": status[plc["id"]]["status"] if plc["id"] in status else None,
+                         "last_reading": newest, "sensors": sensors})
+    return {"project": dict(project) if project else None, "plcs": plcs}
+
+
+@router.get("/v1/sensors/{sensor_id}/readings")
+def get_readings(sensor_id: str, limit: int = Query(100, ge=1, le=1000), site_id: int = Depends(current_site)):
+    """Newest `limit` readings of one sensor, oldest first."""
+    with db() as con:
+        rows = con.execute("SELECT timestamp, value FROM readings WHERE site_id=? AND sensor_id=? "
+                           "ORDER BY timestamp DESC LIMIT ?", (site_id, sensor_id, limit)).fetchall()
+    return [{"timestamp": r["timestamp"], "value": r["value"]} for r in reversed(rows)]
+
+
 def save_event(site_id: int, event) -> None:
     """One live frame from the desktop app. Frames that are not understood are ignored."""
     try:
@@ -296,3 +349,8 @@ async def lifespan(_app):
 
 app = FastAPI(title="arcadesolutions.in API", lifespan=lifespan)
 app.include_router(router)
+
+
+@app.get("/", include_in_schema=False)
+def home():
+    return FileResponse(STATIC_DIR / "index.html", headers={"Cache-Control": "no-cache"})
