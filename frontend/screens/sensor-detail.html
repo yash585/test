@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-theme="blue">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+<title>Collector configuration</title>
+<script>try{var m=localStorage.getItem('arcade-theme');if(m!=='dark'&&m!=='light'){m=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.mode=m}catch(e){}</script>
+<link rel="stylesheet" href="../css/tokens.css" />
+<link rel="stylesheet" href="../css/base.css" />
+<link rel="stylesheet" href="../components/loading-icon.css" />
+<link rel="stylesheet" href="../components/button.css" />
+<link rel="stylesheet" href="../components/field.css" />
+<link rel="stylesheet" href="../components/dropzone.css" />
+<link rel="stylesheet" href="../components/progress-bar.css" />
+<link rel="stylesheet" href="../components/file-item.css" />
+<link rel="stylesheet" href="../components/avatar.css" />
+<link rel="stylesheet" href="../components/badge.css" />
+<link rel="stylesheet" href="../components/trend-indicator.css" />
+<link rel="stylesheet" href="../components/kpi-card.css" />
+<link rel="stylesheet" href="../components/empty-state.css" />
+<link rel="stylesheet" href="../components/table.css" />
+<link rel="stylesheet" href="../components/featured-icon.css" />
+<link rel="stylesheet" href="../components/alert.css" />
+<link rel="stylesheet" href="../components/toast.css" />
+<link rel="stylesheet" href="../components/modal.css" />
+<link rel="stylesheet" href="../components/charts.css" />
+<link rel="stylesheet" href="../css/pages.css" />
+<link rel="stylesheet" href="../css/app-pages.css" />
+<link rel="stylesheet" href="../css/app.css" />
+</head>
+<body>
+<div id="root">
+  <div class="app-shell">
+    <div data-component="navbar"></div>
+    <div data-component="sidebar" data-tab="equipments"></div>
+    <main class="main-area" aria-label="Equipments">
+      <div class="page-content" id="screen"></div>
+    </main>
+  </div>
+  <div class="ui-toast-region" aria-live="polite"></div>
+</div>
+<script src="../js/core/bootstrap.js" data-screen="sensor-detail"></script>
+</body>
+</html>
