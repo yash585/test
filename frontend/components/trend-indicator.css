@@ -1,6 +1,0 @@
-.ui-trend { display: inline-flex; align-items: center; gap: 0.25rem; }
-.ui-trend__delta { display: inline-flex; align-items: center; gap: 0.25rem; }
-.ui-trend.is-up .ui-trend__delta { color: var(--ui-success); }
-.ui-trend.is-down .ui-trend__delta { color: var(--ui-error); }
-.ui-trend.is-flat .ui-trend__delta { color: var(--ui-muted-foreground); }
-.ui-trend__note { color: var(--ui-muted-foreground); }
