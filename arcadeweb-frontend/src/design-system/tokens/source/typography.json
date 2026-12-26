@@ -1,0 +1,416 @@
+{
+  "$comment": "Source: Figma 'Typography' variable collection + StyleGuide page (file B7GqLFAa7Tu1yuC5SUWmP9, frame 4744:2). letterSpacing in em (Figma percent / 100). Every style carries its Figma 'Use it for' text and 'Seen in' note.",
+  "fontFamily": {
+    "sans": "Google Sans Flex"
+  },
+  "fontSize": {
+    "10": 10,
+    "12": 12,
+    "14": 14,
+    "16": 16,
+    "18": 18,
+    "20": 20,
+    "24": 24,
+    "30": 30,
+    "40": 40
+  },
+  "lineHeight": {
+    "12": 12,
+    "16": 16,
+    "18": 18,
+    "20": 20,
+    "22": 22,
+    "24": 24,
+    "26": 26,
+    "28": 28,
+    "32": 32,
+    "36": 36,
+    "48": 48
+  },
+  "fontWeight": {
+    "regular": 400,
+    "medium": 500,
+    "semibold": 600
+  },
+  "styles": {
+    "heading/h1-hero": {
+      "weight": 600,
+      "size": 40,
+      "lineHeight": 48,
+      "letterSpacing": -0.03,
+      "group": "Headings",
+      "preview": "Let’s get to know you",
+      "use": "Onboarding steps, trial banners, auth and full-screen messages. One per screen.",
+      "seenIn": "Onboarding flow, “You got 30 days free Trial!”"
+    },
+    "heading/h2-modal-title": {
+      "weight": 600,
+      "size": 24,
+      "lineHeight": 32,
+      "letterSpacing": -0.03,
+      "group": "Headings",
+      "preview": "Contact Us",
+      "use": "Modal, drawer and dialog titles.",
+      "seenIn": "Review modal, Contact Us form"
+    },
+    "heading/h3-page-title": {
+      "weight": 600,
+      "size": 20,
+      "lineHeight": 28,
+      "letterSpacing": -0.03,
+      "group": "Headings",
+      "preview": "Roles & Permissions",
+      "use": "Page title in the page header, and card titles. The most used heading.",
+      "seenIn": "Page headers, “Card Title”"
+    },
+    "heading/h4-section-title": {
+      "weight": 600,
+      "size": 18,
+      "lineHeight": 24,
+      "letterSpacing": -0.03,
+      "group": "Headings",
+      "preview": "Revenue Split",
+      "use": "Section or panel title inside a page.",
+      "seenIn": "Analytics, Insights, Set reminder"
+    },
+    "heading/h5-item-title": {
+      "weight": 600,
+      "size": 16,
+      "lineHeight": 20,
+      "letterSpacing": -0.03,
+      "group": "Headings",
+      "preview": "Dedicated Desk",
+      "use": "Title of one item in a list or card: a space, a plan or a person.",
+      "seenIn": "Space cards, staff list, plan names"
+    },
+    "heading/h6-compact-title": {
+      "weight": 600,
+      "size": 14,
+      "lineHeight": 18,
+      "letterSpacing": -0.03,
+      "group": "Headings",
+      "preview": "December, 2026",
+      "use": "Compact title in small cards: date-picker month, rating value, mini headers.",
+      "seenIn": "Date picker, rating 4.8"
+    },
+    "metric/kpi": {
+      "weight": 600,
+      "size": 30,
+      "lineHeight": 36,
+      "letterSpacing": -0.03,
+      "group": "Metrics",
+      "preview": "₹11,798",
+      "use": "Big headline number on a stat card.",
+      "seenIn": "Leave balance cards, dashboard KPIs, plan price"
+    },
+    "metric/value": {
+      "weight": 600,
+      "size": 24,
+      "lineHeight": 32,
+      "letterSpacing": -0.03,
+      "group": "Metrics",
+      "preview": "₹ 96,000",
+      "use": "Number or amount inside a normal card.",
+      "seenIn": "Usage cards, bill totals, ring value"
+    },
+    "body/default": {
+      "weight": 400,
+      "size": 14,
+      "lineHeight": 18,
+      "letterSpacing": -0.02,
+      "group": "Body",
+      "preview": "Baner Business Bay, Pune",
+      "use": "Default UI text: table cells, one-line descriptions, addresses, notification text.",
+      "seenIn": "Table cells, cards, lists"
+    },
+    "body/label": {
+      "weight": 500,
+      "size": 14,
+      "lineHeight": 18,
+      "letterSpacing": -0.02,
+      "group": "Body",
+      "preview": "Dashboard",
+      "use": "Labels and names: field labels, menu and nav items, table headers, a name in a cell, tabs.",
+      "seenIn": "Inputs, menus, table headers"
+    },
+    "body/paragraph": {
+      "weight": 400,
+      "size": 14,
+      "lineHeight": 22,
+      "letterSpacing": -0.02,
+      "group": "Body",
+      "preview": "Get notified when a booking is cancelled or rescheduled by a customer.",
+      "use": "Text that wraps to 2+ lines: announcements, notification descriptions.",
+      "seenIn": "Notification settings, announcements"
+    },
+    "body/large": {
+      "weight": 400,
+      "size": 16,
+      "lineHeight": 20,
+      "letterSpacing": -0.02,
+      "group": "Body",
+      "preview": "Enter your message here...",
+      "use": "Larger content text: detail pages, receipts, form values on mobile.",
+      "seenIn": "Receipts, detail pages, mobile forms"
+    },
+    "body/large-label": {
+      "weight": 500,
+      "size": 16,
+      "lineHeight": 20,
+      "letterSpacing": -0.02,
+      "group": "Body",
+      "preview": "Jhon Doe",
+      "use": "Prominent names and values: profile name, prices, breadcrumb, total rows.",
+      "seenIn": "Profile, bill receipt, breadcrumb"
+    },
+    "body/large-paragraph": {
+      "weight": 400,
+      "size": 16,
+      "lineHeight": 26,
+      "letterSpacing": -0.02,
+      "group": "Body",
+      "preview": "Free cancellation up to 24 hours before check-in. After that the first day is charged in full.",
+      "use": "Long reading text on detail pages and policies.",
+      "seenIn": "Space details, policies"
+    },
+    "caption/default": {
+      "weight": 400,
+      "size": 12,
+      "lineHeight": 16,
+      "letterSpacing": -0.02,
+      "group": "Caption and overline",
+      "preview": "May 21, 2026 · 4:29 PM",
+      "use": "Secondary info: timestamps, dates, second line in a cell, helper and hint text, calendar event time, chart axis.",
+      "seenIn": "Table cells, input hints, calendar times, charts"
+    },
+    "caption/label": {
+      "weight": 500,
+      "size": 12,
+      "lineHeight": 16,
+      "letterSpacing": -0.02,
+      "group": "Caption and overline",
+      "preview": "Most Recommended",
+      "use": "Small labels: chips, tags, calendar day numbers, small buttons, badge and count text.",
+      "seenIn": "Date picker, chips, tags, count badges, calendar event names"
+    },
+    "caption/strong": {
+      "weight": 600,
+      "size": 12,
+      "lineHeight": 16,
+      "letterSpacing": -0.02,
+      "group": "Caption and overline",
+      "preview": "Popular",
+      "use": "Small but important: Popular tag, mini table headers.",
+      "seenIn": "plan tags"
+    },
+    "caption/paragraph": {
+      "weight": 400,
+      "size": 12,
+      "lineHeight": 20,
+      "letterSpacing": -0.02,
+      "group": "Caption and overline",
+      "preview": "Manage when and how you receive notifications.",
+      "use": "Small text that wraps: notification descriptions, fine print.",
+      "seenIn": "Notification settings"
+    },
+    "overline/section-label": {
+      "weight": 500,
+      "size": 12,
+      "lineHeight": 16,
+      "letterSpacing": 0,
+      "textTransform": "uppercase",
+      "group": "Caption and overline",
+      "preview": "Booking details",
+      "use": "Uppercase label above a group of fields. Tracking 0 because uppercase gets cramped at −2%.",
+      "seenIn": "Create Workspace, Write a review"
+    },
+    "micro/default": {
+      "weight": 400,
+      "size": 10,
+      "lineHeight": 12,
+      "letterSpacing": -0.02,
+      "group": "Micro",
+      "preview": "Count 12",
+      "use": "Rare. Tiny text that is not bold, inside a small shape.",
+      "seenIn": "not used yet"
+    },
+    "micro/label": {
+      "weight": 500,
+      "size": 10,
+      "lineHeight": 12,
+      "letterSpacing": -0.02,
+      "group": "Micro",
+      "preview": "Count 12",
+      "use": "A tiny label with a little weight, like a count dot.",
+      "seenIn": "not used yet"
+    },
+    "micro/strong": {
+      "weight": 600,
+      "size": 10,
+      "lineHeight": 12,
+      "letterSpacing": -0.02,
+      "group": "Micro",
+      "preview": "AM  +5",
+      "use": "Avatar xs and sm initials, and the +N count in a small avatar group.",
+      "seenIn": "Avatars"
+    }
+  },
+  "guide": {
+    "figma": {
+      "file": "B7GqLFAa7Tu1yuC5SUWmP9",
+      "node": "4744:2",
+      "page": "✦ StyleGuide",
+      "frame": "Typography"
+    },
+    "eyebrow": "OCUPIE TYPE SYSTEM",
+    "intro": "One font, three weights, 22 styles. Every style has one job. Pick the style by what the text does on screen, not by how big it looks. The smallest size is 12px. Only the 10px micro style goes lower, and only inside tiny circles. If you are not sure, use the picker at the bottom of this page.",
+    "rules": [
+      {
+        "title": "One font",
+        "text": "Google Sans Flex only. Smallest size is 12px. Micro 10px only inside tiny circles."
+      },
+      {
+        "title": "Three weights",
+        "text": "Regular = reading text. Medium = labels and names. SemiBold = titles and numbers."
+      },
+      {
+        "title": "Tracking",
+        "text": "Headings and metrics −3%. Body and caption −2%. Overline 0%. Already inside each style."
+      },
+      {
+        "title": "Line height",
+        "text": "Single-line text uses a tight line height so buttons (34 / 44) and cells (54) keep their size. Text that wraps uses a paragraph style."
+      }
+    ],
+    "sections": {
+      "Headings": "Six levels, h1 to h6. The number tells you how important the title is. All SemiBold, −3%. Pick the one that matches the job, not the size you like.",
+      "Metrics": "Numbers that are the point of the card. SemiBold, −3%. Do not use headings for numbers.",
+      "Body": "The text people read and click. 14 is the default. 16 is for mobile and detail pages. Regular is for reading, Medium is for labels, and paragraph styles are for text that wraps.",
+      "Caption and overline": "Support text. 12px is the smallest size for text people read. Caption is for secondary info, overline is for group labels.",
+      "Micro": "10px, the only size below 12. Only inside tiny circles and dots where 12px does not fit. Never for text people need to read."
+    },
+    "picker": [
+      [
+        "Page title in the page header",
+        "heading/h3-page-title"
+      ],
+      [
+        "Card title",
+        "heading/h3-page-title (small card: h5-item-title)"
+      ],
+      [
+        "Modal or drawer title",
+        "heading/h2-modal-title"
+      ],
+      [
+        "Onboarding or auth hero",
+        "heading/h1-hero"
+      ],
+      [
+        "Section title inside a page",
+        "heading/h4-section-title"
+      ],
+      [
+        "Space, plan or person name in a card",
+        "heading/h5-item-title"
+      ],
+      [
+        "Big number on a stat card",
+        "metric/kpi"
+      ],
+      [
+        "Amount or count inside a card",
+        "metric/value"
+      ],
+      [
+        "Table header cell",
+        "body/label"
+      ],
+      [
+        "Table cell text",
+        "body/default"
+      ],
+      [
+        "Second line in a cell (email, file size)",
+        "caption/default"
+      ],
+      [
+        "Field label",
+        "body/label"
+      ],
+      [
+        "Input text and placeholder",
+        "body/default (mobile: body/large)"
+      ],
+      [
+        "Helper or error text under an input",
+        "caption/default"
+      ],
+      [
+        "Button label",
+        "body/label (mobile lg: body/large-label)"
+      ],
+      [
+        "Menu, nav and tab items",
+        "body/label"
+      ],
+      [
+        "Chip, tag or badge",
+        "caption/label"
+      ],
+      [
+        "Timestamp or date",
+        "caption/default"
+      ],
+      [
+        "Description that wraps",
+        "body/paragraph"
+      ],
+      [
+        "Avatar initials",
+        "caption/strong"
+      ],
+      [
+        "Label above a group of fields",
+        "overline/section-label"
+      ],
+      [
+        "Calendar event time",
+        "caption/default"
+      ],
+      [
+        "Initials in a small avatar (xs, sm) or a +N count",
+        "micro/strong"
+      ]
+    ],
+    "project": {
+      "minimumReadingSize": 14,
+      "intro": "ArcadeOT tightens the Figma rule: 14px is the smallest size for any text people read. 12px is kept only for very small captions, and 10px only inside tiny circles.",
+      "allowed12": [
+        "Chips, tags, badges and count text (caption/label)",
+        "Avatar initials (caption/strong)",
+        "Helper, hint and error text directly under an input (caption/default)",
+        "Timestamps, dates and chart axis labels (caption/default)",
+        "Keyboard hints such as CTRL + K and ESC (caption/label)",
+        "Uppercase group labels (overline/section-label)"
+      ],
+      "allowed10": [
+        "Avatar xs and sm initials and the +N count in a small avatar group (micro/strong)"
+      ],
+      "notes": [
+        "Page subtitles, secondary lines in lists, footers and empty-result messages use body/default (14/18), not caption.",
+        "Line items that need a second line use body/default muted, so the second line stays readable.",
+        "Components copied from Figma keep the Figma style they were drawn with, except where this policy overrides them: the KPI trend delta and note (TrendIndicator) use body/label and body/default.",
+        "Timestamps, chips and badge counts, avatar initials, keyboard hints and group labels stay at 12px by design."
+      ],
+      "deviations": [
+        "Page title (home) uses heading/h4-section-title 18/24; the Figma picker says heading/h3-page-title 20/28. Product decision.",
+        "The logo wordmark uses heading/h3-page-title 20/28 (it has no style in the Figma type system).",
+        "Desktop input, textarea and select text uses body/large 16/20 because that is how the Figma input and textarea nodes are drawn; the Figma picker says body/default 14/18 (body/large on mobile). The two Figma sources disagree.",
+        "Menu rows (select options, dropdown menus) use body/large 16/20 as drawn in the Figma menu node; the picker says body/label for menu items.",
+        "KPI trend delta and note use body/label and body/default (14px) instead of the Figma caption styles, per the 14px project minimum.",
+        "Sidebar items use body/label (Medium) as the picker says; the Figma Sidebar frame is drawn with Regular."
+      ]
+    }
+  }
+}

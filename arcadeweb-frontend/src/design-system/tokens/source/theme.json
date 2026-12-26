@@ -1,0 +1,103 @@
+{
+  "$comment": "Blue is the default primary mode; Indigo remains available through data-theme. theme/* are semantic aliases (value = palette reference).",
+  "modes": {
+    "indigo": {
+      "primary": [
+        "f5f7ff",
+        "e1e7ff",
+        "b9c7ff",
+        "92a8ff",
+        "6a88ff",
+        "4268ff",
+        "0032fb",
+        "0024b5",
+        "00166f",
+        "000829"
+      ]
+    },
+    "blue": {
+      "primary": "blue"
+    }
+  },
+  "semantic": {
+    "background": "base.white",
+    "foreground": "base.black",
+    "muted": "neutral.50",
+    "muted-foreground": "neutral.500",
+    "border": "neutral.200",
+    "border-hover": "neutral.300",
+    "primary": "primary.500",
+    "primary-hover": "primary.400",
+    "primary-subtle": "primary.100",
+    "focus-ring": "primary",
+    "success": "green.600",
+    "success-subtle": "green.50",
+    "success-border": "green.200",
+    "warning": "orange.600",
+    "warning-subtle": "orange.50",
+    "warning-border": "orange.200",
+    "error": "red.600",
+    "error-subtle": "red.50",
+    "error-border": "red.200",
+    "info-subtle": "primary.50",
+    "info-border": "primary.200",
+    "disabled-background": "neutral.100",
+    "disabled-foreground": "neutral.400",
+    "disabled-border": "neutral.100",
+    "control-off": "neutral.300",
+    "control-off-hover": "neutral.400",
+    "track": "neutral.100",
+    "neutral-subtle": "neutral.100",
+    "rating": "yellow.500",
+    "rating-hover": "yellow.600",
+    "rating-empty": "neutral.200",
+    "blue": "blue.600",
+    "blue-subtle": "blue.50",
+    "purple": "purple.600",
+    "purple-subtle": "purple.50",
+    "page-bg": "gray.50"
+  },
+  "neutralAlias": "zinc",
+  "dark": {
+    "$comment": "Dark mode is an ArcadeOT addition (the Figma reference has no dark theme). Applied with data-mode=\"dark\" on <html>. Neutrals are re-mapped so every semantic token that aliases neutral/* adapts; tinted status scales (50/100/200) become low-opacity mixes of their 500 step over the dark surface.",
+    "values": {
+      "background": "#18181b",
+      "foreground": "#fafafa",
+      "page-bg": "#0e0e10"
+    },
+    "neutral": [
+      "1e1e21",
+      "27272a",
+      "323236",
+      "3f3f46",
+      "71717b",
+      "9f9fa9",
+      "a1a1aa",
+      "d4d4d8",
+      "e4e4e7",
+      "f4f4f5"
+    ],
+    "tints": {
+      "families": [
+        "primary",
+        "red",
+        "orange",
+        "green",
+        "blue",
+        "purple",
+        "yellow",
+        "amber"
+      ],
+      "mix": {
+        "50": 16,
+        "100": 24,
+        "200": 36
+      }
+    },
+    "chart": {
+      "grid": "27272a",
+      "track": "27272a",
+      "neutral": "3f3f46"
+    }
+  }
+}
