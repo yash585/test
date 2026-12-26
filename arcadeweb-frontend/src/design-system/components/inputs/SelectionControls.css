@@ -1,0 +1,64 @@
+/* Checkbox / Radio / Toggle — shared base */
+.ui-check, .ui-radio, .ui-toggle { display: inline-flex; align-items: center; gap: var(--ui-space-xs); cursor: pointer; position: relative; }
+.ui-check.is-disabled, .ui-radio.is-disabled, .ui-toggle.is-disabled { cursor: not-allowed; }
+.ui-sel__input { position: absolute; opacity: 0; width: 1.25rem; height: 1.25rem; margin: 0; cursor: inherit; }
+.ui-sel__label { color: var(--ui-foreground); }
+.is-disabled .ui-sel__label { color: var(--ui-disabled-foreground); }
+
+/* checkbox */
+.ui-check__box {
+  position: relative; width: 1.25rem; height: 1.25rem; flex-shrink: 0; border-radius: var(--ui-radius-sm);
+  background: var(--ui-background); box-shadow: inset 0 0 0 var(--ui-border-width-control) var(--ui-border);
+  display: inline-flex; align-items: center; justify-content: center; color: var(--ui-white);
+  transition: background-color var(--ui-duration-fast) var(--ui-ease-out), box-shadow var(--ui-duration-fast) var(--ui-ease-out);
+}
+.ui-check__tick, .ui-check__dash { opacity: 0; transform: scale(.8); transition: opacity var(--ui-duration-fast) var(--ui-ease-out), transform var(--ui-duration-fast) var(--ui-ease-out); }
+.ui-check__dash { position: absolute; }
+.ui-check__dash { width: 0.625rem; height: 2px; border-radius: 1px; background: currentColor; }
+@media (hover: hover) and (pointer: fine) { .ui-check:hover .ui-sel__input:not(:disabled) ~ .ui-check__box { box-shadow: inset 0 0 0 var(--ui-border-width-control) var(--ui-border-hover); } }
+.ui-check .ui-sel__input:focus-visible ~ .ui-check__box { box-shadow: inset 0 0 0 var(--ui-border-width-control) var(--ui-primary); outline: 2px solid var(--ui-focus-ring); outline-offset: 2px; }
+.ui-check .ui-sel__input:checked ~ .ui-check__box, .ui-check__box[data-indeterminate] { background: var(--ui-primary); box-shadow: inset 0 0 0 var(--ui-border-width-control) var(--ui-primary); }
+.ui-check .ui-sel__input:checked ~ .ui-check__box .ui-check__tick { opacity: 1; transform: none; }
+.ui-check__box[data-indeterminate] .ui-check__tick { opacity: 0 !important; }
+.ui-check__box[data-indeterminate] .ui-check__dash { opacity: 1; transform: none; }
+@media (hover: hover) and (pointer: fine) { .ui-check:hover .ui-sel__input:checked:not(:disabled) ~ .ui-check__box, .ui-check:hover .ui-check__box[data-indeterminate] { background: var(--ui-primary-hover); box-shadow: inset 0 0 0 var(--ui-border-width-control) var(--ui-primary-hover); } }
+.ui-check.is-error .ui-check__box { box-shadow: inset 0 0 0 var(--ui-border-width-control) var(--ui-error); }
+.ui-check.is-error .ui-sel__input:checked ~ .ui-check__box, .ui-check.is-error .ui-check__box[data-indeterminate] { background: var(--ui-error); }
+.ui-check.is-disabled .ui-check__box { background: var(--ui-disabled-background); box-shadow: inset 0 0 0 var(--ui-border-width-control) var(--ui-disabled-border); color: var(--ui-disabled-foreground); }
+
+/* radio */
+.ui-radio__box {
+  position: relative; width: 1.25rem; height: 1.25rem; flex-shrink: 0; border-radius: var(--ui-radius-full);
+  background: var(--ui-background); box-shadow: inset 0 0 0 var(--ui-border-width-control) var(--ui-border);
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: box-shadow var(--ui-duration-fast) var(--ui-ease-out);
+}
+.ui-radio__dot { width: 0.625rem; height: 0.625rem; border-radius: 50%; background: var(--ui-primary); transform: scale(.5); opacity: 0; transition: transform var(--ui-duration-fast) var(--ui-ease-out), opacity var(--ui-duration-fast) var(--ui-ease-out); }
+@media (hover: hover) and (pointer: fine) { .ui-radio:hover .ui-sel__input:not(:disabled) ~ .ui-radio__box { box-shadow: inset 0 0 0 var(--ui-border-width-control) var(--ui-border-hover); } }
+.ui-radio .ui-sel__input:focus-visible ~ .ui-radio__box { box-shadow: inset 0 0 0 var(--ui-border-width-control) var(--ui-primary); outline: 2px solid var(--ui-focus-ring); outline-offset: 2px; }
+.ui-radio .ui-sel__input:checked ~ .ui-radio__box { box-shadow: inset 0 0 0 var(--ui-border-width-control) var(--ui-primary); }
+.ui-radio .ui-sel__input:checked ~ .ui-radio__box .ui-radio__dot { transform: scale(1); opacity: 1; }
+@media (hover: hover) and (pointer: fine) { .ui-radio:hover .ui-sel__input:checked:not(:disabled) ~ .ui-radio__box { box-shadow: inset 0 0 0 var(--ui-border-width-control) var(--ui-primary-hover); } }
+@media (hover: hover) and (pointer: fine) { .ui-radio:hover .ui-sel__input:checked:not(:disabled) ~ .ui-radio__box .ui-radio__dot { background: var(--ui-primary-hover); } }
+.ui-radio.is-error .ui-radio__box { box-shadow: inset 0 0 0 var(--ui-border-width-control) var(--ui-error); }
+.ui-radio.is-error .ui-radio__dot { background: var(--ui-error); }
+.ui-radio.is-disabled .ui-radio__box { background: var(--ui-disabled-background); box-shadow: inset 0 0 0 var(--ui-border-width-control) var(--ui-disabled-border); }
+.ui-radio.is-disabled .ui-radio__dot { background: var(--ui-disabled-foreground); }
+
+/* toggle */
+.ui-toggle .ui-sel__input { width: 2.5rem; height: 1.5rem; }
+.ui-toggle__track {
+  width: 2.5rem; height: 1.5rem; flex-shrink: 0; padding: 2px; border-radius: var(--ui-radius-full);
+  background: var(--ui-control-off); display: flex; align-items: center; justify-content: flex-start;
+  transition: background-color var(--ui-duration-base) var(--ui-ease-out);
+}
+.ui-toggle__thumb { width: 1.5rem; height: 1.25rem; border-radius: var(--ui-radius-full); background: var(--ui-white); transition: transform var(--ui-duration-base) var(--ui-ease-out); }
+.ui-toggle .ui-sel__input:checked ~ .ui-toggle__track { background: var(--ui-primary); }
+.ui-toggle .ui-sel__input:checked ~ .ui-toggle__track .ui-toggle__thumb { transform: translateX(12px); }
+@media (hover: hover) and (pointer: fine) { .ui-toggle:hover .ui-sel__input:not(:disabled):not(:checked) ~ .ui-toggle__track { background: var(--ui-control-off-hover); } }
+@media (hover: hover) and (pointer: fine) { .ui-toggle:hover .ui-sel__input:checked:not(:disabled) ~ .ui-toggle__track { background: var(--ui-primary-hover); } }
+.ui-toggle .ui-sel__input:focus-visible ~ .ui-toggle__track { outline: var(--ui-border-width-strong) solid var(--ui-focus-ring); outline-offset: 2px; }
+.ui-toggle.is-disabled .ui-toggle__track { background: var(--ui-border); }
+.ui-toggle.is-disabled .ui-sel__input:checked ~ .ui-toggle__track { background: var(--ui-disabled-foreground); }
+
+@media (prefers-reduced-motion: reduce) { .ui-toggle__thumb, .ui-check__tick, .ui-check__dash, .ui-radio__dot { transition-property: opacity; transform: none !important; } }

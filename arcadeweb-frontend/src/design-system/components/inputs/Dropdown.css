@@ -1,0 +1,14 @@
+.ui-dropdown {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--ui-space-xs);
+  border-radius: var(--ui-radius-md); background: var(--ui-background); color: var(--ui-muted-foreground);
+  box-shadow: inset 0 0 0 1px var(--ui-border); white-space: nowrap;
+  transition: background-color var(--ui-duration-fast) var(--ui-ease-out), box-shadow var(--ui-duration-fast) var(--ui-ease-out);
+}
+/* design system hugs 2px wider than 16+content+16: the 1px stroke is counted horizontally (fixed height 34/44) */
+.ui-dropdown--md { height: var(--ui-size-control-md); padding: 0.5rem 1rem; }
+.ui-dropdown--lg { height: var(--ui-size-control-lg); padding: 0.75rem 1rem; }
+@media (hover: hover) and (pointer: fine) { .ui-dropdown:not(:disabled):hover { background: var(--ui-muted); box-shadow: inset 0 0 0 1px var(--ui-border-hover); } }
+.ui-dropdown:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--ui-primary); }
+.ui-dropdown.is-open, .ui-dropdown.is-applied { background: var(--ui-background); box-shadow: inset 0 0 0 1px var(--ui-primary); }
+.ui-dropdown:disabled { background: var(--ui-disabled-background); box-shadow: inset 0 0 0 1px var(--ui-disabled-border); color: var(--ui-disabled-foreground); }
+.ui-dropdown__count { display: inline-flex; align-items: center; justify-content: center; min-width: 1.25rem; height: 1rem; padding: 0 0.25rem; border-radius: var(--ui-radius-full); background: var(--ui-primary-subtle); color: var(--ui-primary); }

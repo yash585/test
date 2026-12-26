@@ -1,0 +1,17 @@
+.ui-rating { display: inline-flex; align-items: center; gap: var(--ui-space-2xs); }
+.ui-rating__stars { display: inline-flex; gap: var(--ui-space-2xs); }
+.ui-rating__score { color: var(--ui-foreground); padding-left: 0.25rem; }
+.ui-rating__count { color: var(--ui-muted-foreground); padding-left: 0.25rem; }
+.ui-star { display: block; flex-shrink: 0; }
+.ui-star__fg { fill: var(--ui-rating); transition: fill var(--ui-duration-fast) var(--ui-ease-out); }
+.ui-star__bg { fill: var(--ui-rating-empty); transition: fill var(--ui-duration-fast) var(--ui-ease-out); }
+.ui-rating-input { display: inline-flex; align-items: center; }
+.ui-rating-input__slot { width: 2.75rem; height: 2.75rem; display: inline-flex; align-items: center; justify-content: center; border-radius: var(--ui-radius-md); }
+.ui-rating-input__slot:focus-visible { outline: 2px solid var(--ui-focus-ring); outline-offset: -2px; }
+.ui-rating-input.is-hover .ui-star__fg { fill: var(--ui-rating-hover); }
+.ui-rating-input.is-disabled .ui-rating-input__slot { cursor: not-allowed; }
+.ui-rating-input.is-disabled .ui-star__fg { fill: var(--ui-disabled-foreground); }
+.ui-rating-input.is-disabled .ui-rating-input__label { color: var(--ui-disabled-foreground); }
+.ui-rating-input__slot:not(:disabled):active .ui-star { transform: scale(.94); }
+.ui-star { transition: transform var(--ui-duration-press) var(--ui-ease-out); }
+.ui-rating-input__label { margin-left: var(--ui-space-xs); color: var(--ui-foreground); }

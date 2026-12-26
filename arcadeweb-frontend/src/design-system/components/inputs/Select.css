@@ -1,0 +1,28 @@
+.ui-select { position: relative; }
+.ui-select__anchor { position: relative; }
+.ui-select__box--single { padding: 0.5rem 1rem; }
+.ui-select__box--multi { padding: 0.25rem 0.75rem; min-height: var(--ui-size-field-md); }
+.ui-select__box--search { height: var(--ui-size-field-md); padding: 0 1rem; }
+.ui-select__trigger { flex: 1; min-width: 0; display: flex; align-items: center; text-align: left; min-height: 1.25rem; color: var(--ui-foreground); }
+.ui-select__placeholder { color: var(--ui-muted-foreground); }
+.ui-select__tags { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; gap: var(--ui-space-xs); align-items: center; }
+.ui-select__clear { cursor: pointer; border-radius: var(--ui-radius-xs); }
+.ui-select__clear:focus-visible { outline: 2px solid var(--ui-focus-ring); outline-offset: 1px; }
+.ui-select__chevron { transition: transform var(--ui-duration-popover) var(--ui-ease-out); }
+.ui-select__chevron.is-open { transform: rotate(180deg); }
+
+/* popover: scales from its trigger (origin top), enters with ease-out, leaves faster */
+.ui-select__popover, .ui-select__empty {
+  position: absolute; z-index: 20; left: 0; min-width: 100%; width: max-content; top: calc(100% + 2px);
+  transform-origin: top center;
+  transition: opacity var(--ui-duration-popover) var(--ui-ease-out), transform var(--ui-duration-popover) var(--ui-ease-out);
+}
+.ui-select__popover.is-end { left: auto; right: 0; transform-origin: top right; }
+.ui-select__popover[data-state="closed"] { opacity: 0; transform: scale(.96); pointer-events: none; transition-duration: var(--ui-duration-exit); }
+.ui-select__popover .ui-menu { box-shadow: inset 0 0 0 1px var(--ui-border), var(--ui-shadow-toast); }
+.ui-select__empty {
+  display: flex; flex-direction: column; gap: 0.25rem; padding: 1rem;
+  background: var(--ui-background); border-radius: var(--ui-radius-lg); box-shadow: inset 0 0 0 1px var(--ui-border), var(--ui-shadow-toast);
+}
+.ui-select__empty-text { color: var(--ui-muted-foreground); }
+@media (prefers-reduced-motion: reduce) { .ui-select__popover, .ui-select__empty, .ui-select__chevron { transform: none !important; } }

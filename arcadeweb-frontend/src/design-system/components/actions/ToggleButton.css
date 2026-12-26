@@ -1,0 +1,15 @@
+.ui-toggle-btn {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--ui-space-xs);
+  padding: 0.25rem 1rem; border-radius: var(--ui-radius-md);
+  background: var(--ui-neutral-100); color: var(--ui-foreground);
+  transition: background-color var(--ui-duration-fast) var(--ui-ease-out), transform var(--ui-duration-press) var(--ui-ease-out);
+}
+.ui-toggle-btn--md { height: var(--ui-size-control-md); }
+.ui-toggle-btn--lg { height: var(--ui-size-control-lg); }
+@media (hover: hover) and (pointer: fine) { .ui-toggle-btn:not(:disabled):hover { background: var(--ui-neutral-200); } }
+.ui-toggle-btn:focus-visible { outline: 2px solid var(--ui-focus-ring); outline-offset: 2px; }
+.ui-toggle-btn:disabled { color: var(--ui-disabled-foreground); }
+.ui-toggle-btn.is-selected { background: var(--ui-primary); color: var(--ui-white); }
+@media (hover: hover) and (pointer: fine) { .ui-toggle-btn.is-selected:not(:disabled):hover { background: var(--ui-primary-hover); } }
+.ui-toggle-btn.is-selected:disabled { background: var(--ui-disabled-foreground); color: var(--ui-white); }
+.ui-toggle-btn:not(:disabled):active { transform: scale(.97); }

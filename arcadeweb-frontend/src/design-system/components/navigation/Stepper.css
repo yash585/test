@@ -1,0 +1,13 @@
+.ui-stepper-h { display: flex; align-items: center; gap: var(--ui-space-md); margin: 0; padding: 0; list-style: none; flex-wrap: wrap; }
+.ui-stepper-h li { display: inline-flex; }
+.ui-stepper-h__line { width: 1rem; height: 1px; background: var(--ui-neutral-200); }
+.ui-stepper-h__line.is-done { background: var(--ui-primary); }
+.ui-step { display: inline-flex; align-items: center; gap: var(--ui-space-xs); }
+.ui-step__badge { width: 1.5rem; height: 1.5rem; display: inline-flex; align-items: center; justify-content: center; border-radius: var(--ui-radius-full); background: var(--ui-primary); color: var(--ui-white); }
+.ui-step__label { color: var(--ui-foreground); }
+.ui-step.is-current .ui-step__label { color: var(--ui-primary); }
+.ui-step.is-upcoming .ui-step__badge { background: var(--ui-neutral-200); color: var(--ui-muted-foreground); }
+.ui-step.is-upcoming .ui-step__label { color: var(--ui-muted-foreground); }
+.ui-step.is-error .ui-step__badge { background: var(--ui-error); }
+.ui-step.is-error .ui-step__label { color: var(--ui-error); }
+.ui-step.is-sm .ui-step__badge { width: 1.125rem; height: 1.125rem; }

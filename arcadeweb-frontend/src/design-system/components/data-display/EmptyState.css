@@ -1,0 +1,30 @@
+.ui-empty { display: flex; flex-direction: column; align-items: center; text-align: center; margin: 0 auto; }
+.ui-empty--page { width: 32.5rem; max-width: 100%; padding: var(--ui-space-4xl) var(--ui-space-xl); gap: var(--ui-space-xl); }
+.ui-empty--page-mobile { width: 21.5rem; max-width: 100%; padding: 2rem 1rem; gap: 1.25rem; }
+.ui-empty--card { width: 22.5rem; max-width: 100%; padding: 2rem 1.5rem; gap: 1.25rem; }
+.ui-empty--inline { width: 15rem; max-width: 100%; padding: 1rem; gap: 0.75rem; }
+.ui-empty__text { display: flex; flex-direction: column; gap: 0.5rem; align-items: center; align-self: stretch; }
+.ui-empty--page .ui-empty__text { align-self: center; width: 22.5rem; max-width: 100%; }
+.ui-empty__text h3 { color: var(--ui-foreground); }
+.ui-empty__desc { color: var(--ui-muted-foreground); }
+.ui-empty__actions { display: flex; gap: var(--ui-space-sm); flex-wrap: wrap; justify-content: center; align-items: center; }
+/* page-mobile: stacked, full-width, large (44px) buttons — design system actions frame is vertical, gap 8 */
+.ui-empty--page-mobile .ui-empty__actions { flex-direction: column; gap: var(--ui-space-xs); align-self: stretch; }
+.ui-empty--page-mobile .ui-empty__actions .ui-btn { width: 100%; height: var(--ui-size-control-lg); padding: 0.75rem 1.5rem; }
+.ui-empty--page-mobile .ui-empty__actions .ui-btn__label { font-size: var(--ui-font-size-16); line-height: var(--ui-line-height-20); }
+.ui-empty--card .ui-empty__text { max-width: 19.5rem; }
+.ui-ill { flex-shrink: 0; display: block; }
+
+/* Illustration colours → tokens (hex literals come straight from design system; remapped so themes apply) */
+.ui-ill [fill="#F5F7FF"] { fill: var(--ui-primary-50); }   .ui-ill [stroke="#B9C7FF"] { stroke: var(--ui-primary-200); }  .ui-ill [fill="#B9C7FF"] { fill: var(--ui-primary-200); }
+.ui-ill [fill="#4268FF"] { fill: var(--ui-primary); }      .ui-ill [stroke="#4268FF"] { stroke: var(--ui-primary); }
+.ui-ill [fill="#E5E7EB"] { fill: var(--ui-neutral-200); }  .ui-ill [stroke="#E5E7EB"] { stroke: var(--ui-neutral-200); }
+.ui-ill [fill="#F9FAFB"] { fill: var(--ui-neutral-50); }
+.ui-ill [fill="#6A7282"] { fill: var(--ui-neutral-500); }
+.ui-ill [fill="#FEF2F2"] { fill: var(--ui-red-50); }       .ui-ill [stroke="#FFC9C9"] { stroke: var(--ui-red-200); }
+.ui-ill [fill="#E7000B"] { fill: var(--ui-red-600); }
+.ui-ill [fill="#FFF7ED"] { fill: var(--ui-orange-50); }    .ui-ill [stroke="#FFD6A8"] { stroke: var(--ui-orange-200); }
+.ui-ill [fill="#F54A00"] { fill: var(--ui-orange-600); }   .ui-ill [stroke="#F54A00"] { stroke: var(--ui-orange-600); }
+.ui-ill [fill="#F0FDF4"] { fill: var(--ui-green-50); }     .ui-ill [stroke="#B9F8CF"] { stroke: var(--ui-green-200); }
+.ui-ill [fill="#00A63E"] { fill: var(--ui-green-600); }
+.ui-ill [fill="white"] { fill: var(--ui-background); }          .ui-ill [stroke="white"] { stroke: var(--ui-white); }
