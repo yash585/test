@@ -1,0 +1,65 @@
+/* App overlays: spotlight (centered command palette) and notification drawer. Tokens only; motion is ease-out, enters slower than exits. */
+.overlay-scrim {
+  position: fixed; inset: 0; z-index: 1000; background: rgba(0, 0, 0, 0.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  transition: opacity var(--ui-duration-base) var(--ui-ease-out), backdrop-filter var(--ui-duration-base) var(--ui-ease-out);
+}
+.overlay-scrim[data-state="closed"] { opacity: 0; backdrop-filter: blur(0); transition-duration: var(--ui-duration-exit); }
+
+/* ---- spotlight ---------------------------------------------------------------------------------------------------------- */
+.spotlight-scrim { display: grid; place-items: center; padding: var(--ui-space-md); }
+.spotlight {
+  display: flex; flex-direction: column; width: min(40rem, 100%); overflow: hidden; border-radius: var(--ui-radius-xl); background: var(--ui-background);
+  box-shadow: inset 0 0 0 1px var(--ui-border), var(--ui-shadow-modal); transform-origin: center;
+  transition: opacity var(--ui-duration-modal) var(--ui-ease-out), transform var(--ui-duration-modal) var(--ui-ease-out);
+}
+.spotlight-scrim[data-state="closed"] .spotlight { opacity: 0; transform: translateY(0.5rem) scale(0.97); transition-duration: var(--ui-duration-exit); }
+.spotlight__search { display: flex; align-items: center; gap: var(--ui-space-sm); height: 3.5rem; padding: 0 var(--ui-space-md); box-shadow: inset 0 -1px 0 var(--ui-border); color: var(--ui-muted-foreground); }
+.spotlight__search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ui-foreground); }
+.spotlight__search input::placeholder { color: var(--ui-muted-foreground); }
+.spotlight kbd {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 1.5rem; height: 1.5rem; padding: 0 var(--ui-space-xs); margin-right: var(--ui-space-2xs);
+  border-radius: var(--ui-radius-xs); background: var(--ui-neutral-subtle); color: var(--ui-muted-foreground); font-family: inherit;
+}
+.spotlight__results { height: 20rem; overflow-y: auto; padding: var(--ui-space-xs); scrollbar-width: thin; }
+.spotlight__group { padding: var(--ui-space-sm) var(--ui-space-sm) var(--ui-space-2xs); color: var(--ui-muted-foreground); }
+.spotlight__item {
+  display: flex; align-items: center; gap: var(--ui-space-sm); width: 100%; height: 2.5rem; padding: 0 var(--ui-space-sm); border-radius: var(--ui-radius-sm); text-align: left;
+  color: var(--ui-muted-foreground); animation: spotlight-item .2s var(--ui-ease-out) both; animation-delay: calc(var(--i, 0) * 20ms);
+}
+.spotlight__item[aria-selected="true"] { background: var(--ui-primary-50); color: var(--ui-primary); }
+.spotlight__label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ui-foreground); }
+.spotlight__item[aria-selected="true"] .spotlight__label { color: var(--ui-primary); }
+.spotlight__hint { color: var(--ui-muted-foreground); white-space: nowrap; }
+.spotlight__empty { padding: var(--ui-space-2xl) var(--ui-space-md); color: var(--ui-muted-foreground); text-align: center; }
+.spotlight__footer { display: flex; align-items: center; gap: var(--ui-space-md); padding: var(--ui-space-xs) var(--ui-space-md); box-shadow: inset 0 1px 0 var(--ui-border); color: var(--ui-muted-foreground); }
+.spotlight__footer span { display: inline-flex; align-items: center; gap: var(--ui-space-2xs); }
+@keyframes spotlight-item { from { opacity: 0; transform: translateY(0.25rem); } to { opacity: 1; transform: translateY(0); } }
+
+/* ---- notification drawer -------------------------------------------------------------------------------------------------- */
+.drawer {
+  position: absolute; inset: 0 0 0 auto; display: flex; flex-direction: column; width: min(25rem, 100%); background: var(--ui-background);
+  box-shadow: inset 1px 0 0 var(--ui-border), var(--ui-shadow-modal);
+  transition: transform var(--ui-duration-sheet) var(--ui-ease-drawer);
+}
+.drawer-scrim[data-state="closed"] .drawer { transform: translateX(100%); transition-duration: 0.2s; }
+.drawer__header { display: flex; align-items: center; gap: var(--ui-space-xs); padding: var(--ui-space-md) var(--ui-space-lg); }
+.drawer__title { display: grid; flex: 1; min-width: 0; }
+.drawer__title p { color: var(--ui-muted-foreground); }
+.drawer__title h2 { color: var(--ui-foreground); }
+.drawer__action.ui-btn { height: 2.5rem; }
+.drawer__close { display: inline-grid; place-items: center; flex: 0 0 auto; width: 2.5rem; height: 2.5rem; border-radius: var(--ui-radius-md); color: var(--ui-muted-foreground); transition: background-color var(--ui-duration-fast) var(--ui-ease-out); }
+.drawer__close:hover { background: var(--ui-muted); color: var(--ui-foreground); }
+.drawer__close:focus-visible { outline: 2px solid var(--ui-focus-ring); outline-offset: 2px; }
+.drawer__tabs { padding: 0 var(--ui-space-lg); }
+.drawer__body { flex: 1; min-height: 0; overflow-y: auto; }
+.drawer__list { list-style: none; margin: 0; padding: 0; }
+.drawer__list li { box-shadow: inset 0 -1px 0 var(--ui-border); animation: drawer-item .28s var(--ui-ease-out) both; animation-delay: calc(var(--i, 0) * 24ms + 80ms); }
+.drawer__empty { display: grid; place-items: center; height: 100%; padding: var(--ui-space-lg); }
+.drawer__footer { padding: var(--ui-space-md) var(--ui-space-lg); box-shadow: inset 0 1px 0 var(--ui-border); }
+.drawer__view.ui-btn { width: 100%; }
+@keyframes drawer-item { from { opacity: 0; transform: translateX(0.75rem); } to { opacity: 1; transform: translateX(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .spotlight, .drawer { transition: none; }
+  .spotlight__item, .drawer__list li { animation: none; }
+}
