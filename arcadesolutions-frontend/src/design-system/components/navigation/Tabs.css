@@ -1,0 +1,34 @@
+.ui-tabs { position: relative; display: flex; }
+.ui-tabs:not(.is-fill) { display: inline-flex; }
+.ui-tab { position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center; gap: var(--ui-space-xs); color: var(--ui-muted-foreground); white-space: nowrap; transition: color var(--ui-duration-fast) var(--ui-ease-out); }
+.ui-tab:focus-visible { outline: 2px solid var(--ui-focus-ring); outline-offset: 2px; }
+.ui-tab:disabled { color: var(--ui-disabled-foreground); cursor: not-allowed; }
+.ui-tabs.is-fill .ui-tab { flex: 1; }
+/* line: design system tab-line-item — 26 high (18 line + 8 bottom pad), 24 between tabs, 1.5px underline drawn inside */
+.ui-tabs--line { gap: 1.5rem; box-shadow: inset 0 -1px 0 var(--ui-border); }
+.ui-tabs--line .ui-tab { height: 1.75rem; padding: 0 0 0.5rem; }
+@media (hover: hover) and (pointer: fine) { .ui-tabs--line .ui-tab:not(:disabled):not(.is-active):hover { color: var(--ui-foreground); box-shadow: inset 0 -1.5px 0 var(--ui-border-hover); } }
+.ui-tabs--line .ui-tab.is-active { color: var(--ui-primary); }
+/* segmented: design system tabs-segmented — white track, 1px inset border, pad 4, radius 12; 30px chip (px 16, py 6), radius 8 */
+.ui-tabs--segmented { gap: 0; padding: 0.25rem; border-radius: var(--ui-radius-md); background: var(--ui-background); box-shadow: inset 0 0 0 1px var(--ui-border); }
+.ui-tabs--segmented .ui-tab { height: 2rem; padding: 0 1rem; border-radius: var(--ui-radius-sm); }
+@media (hover: hover) and (pointer: fine) { .ui-tabs--segmented .ui-tab:not(:disabled):not(.is-active):hover { color: var(--ui-foreground); } }
+.ui-tabs--segmented .ui-tab.is-active { color: var(--ui-white); }
+/* count badge inside tabs: 18px */
+.ui-tab .ui-badge-count { min-width: 1.25rem; height: 1.25rem; }
+.ui-tabs--segmented .ui-tab.is-active .ui-badge-count { background: var(--ui-white); color: var(--ui-primary); }
+/* sliding active marker (transform + width; first paint is instant) */
+.ui-tabs__indicator { position: absolute; left: 0; pointer-events: none; transform: translateX(var(--x)); width: var(--w); }
+.ui-tabs__indicator[data-ready] { transition: transform var(--ui-duration-base) var(--ui-ease-in-out), width var(--ui-duration-base) var(--ui-ease-in-out); }
+.ui-tabs--line .ui-tabs__indicator { bottom: 0; height: 1.5px; background: var(--ui-primary); }
+.ui-tabs--segmented .ui-tabs__indicator { top: 0.25rem; height: 2rem; border-radius: var(--ui-radius-sm); background: var(--ui-primary); }
+@media (prefers-reduced-motion: reduce) { .ui-tabs__indicator[data-ready] { transition: none; } }
+/* nav tab */
+.ui-navtab { transition: background-color var(--ui-duration-fast) var(--ui-ease-out); display: flex; align-items: center; gap: var(--ui-space-xs); width: 100%; height: var(--ui-size-control-md); padding: 0.5rem 0.75rem; border-radius: 2px; color: var(--ui-white); text-align: left; }
+.ui-navtab--collapsed { width: auto; }
+.ui-navtab--compact { flex-direction: column; justify-content: center; height: auto; padding: 0.5rem 1rem; }
+.ui-navtab__label { flex: 1; }
+.ui-navtab--compact .ui-navtab__label { flex: 0; }
+@media (hover: hover) and (pointer: fine) { .ui-navtab:hover { background: rgba(255, 255, 255, 0.1); } }
+.ui-navtab.is-active { background: rgba(255, 255, 255, 0.2); box-shadow: inset 2px 0 0 var(--ui-white); }
+.ui-navtab:focus-visible { outline: 2px solid var(--ui-white); outline-offset: -2px; }

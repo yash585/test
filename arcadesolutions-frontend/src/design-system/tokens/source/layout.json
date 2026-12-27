@@ -1,0 +1,7 @@
+{
+  "$comment": "Shared layout variables (Mode 1).",
+  "space": { "2xs": 4, "xs": 8, "sm": 12, "md": 16, "lg": 20, "xl": 24, "2xl": 32, "3xl": 40, "4xl": 48 },
+  "radius": { "xs": 4, "sm": 8, "md": 12, "lg": 16, "xl": 24, "full": 9999 },
+  "size": { "control-md": 36, "control-lg": 44, "field-md": 40, "icon-md": 18, "icon-lg": 20 },
+  "border-width": { "default": 1, "control": 1.5, "strong": 2 }
+}

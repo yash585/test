@@ -1,0 +1,9 @@
+.ui-featured { display: inline-flex; align-items: center; justify-content: center; border-radius: var(--ui-radius-full); flex-shrink: 0; position: relative; z-index: 1; }
+.ui-featured--default { background: var(--ui-muted); color: var(--ui-foreground); --tone: var(--ui-muted-foreground); --tone-border: var(--ui-border); }
+.ui-featured--success { background: var(--ui-green-100); color: var(--ui-success); --tone: var(--ui-success); --tone-border: var(--ui-success-border); }
+.ui-featured--info { background: var(--ui-primary-100); color: var(--ui-primary); --tone: var(--ui-primary); --tone-border: var(--ui-info-border); }
+.ui-featured--warning { background: var(--ui-orange-100); color: var(--ui-warning); --tone: var(--ui-warning); --tone-border: var(--ui-warning-border); }
+.ui-featured--error { background: var(--ui-red-100); color: var(--ui-error); --tone: var(--ui-error); --tone-border: var(--ui-error-border); }
+.ui-featured.is-badge { background: var(--ui-background); box-shadow: inset 0 0 0 1px var(--tone-border); }
+.ui-rings { position: absolute; inset: 0; pointer-events: none; display: flex; align-items: center; justify-content: center; }
+.ui-rings__ring { position: absolute; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--tone, var(--ui-muted-foreground)); }

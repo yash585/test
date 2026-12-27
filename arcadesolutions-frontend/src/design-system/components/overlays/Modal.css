@@ -1,0 +1,37 @@
+.ui-modal-scrim { position: fixed; inset: 0; z-index: 900; display: flex; align-items: center; justify-content: center; padding: 1rem; background: rgba(0, 0, 0, 0.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.ui-modal { position: relative; overflow: hidden; isolation: isolate; display: flex; flex-direction: column; align-items: flex-start; gap: var(--ui-space-xl); max-width: 100%; padding: var(--ui-space-xl); border-radius: var(--ui-radius-xl); background: var(--ui-background); box-shadow: var(--ui-shadow-modal); outline: none;
+  transform-origin: center; transition: opacity var(--ui-duration-modal) var(--ui-ease-out), transform var(--ui-duration-modal) var(--ui-ease-out); }
+.ui-modal .ui-rings { inset: auto; left: 1.5rem; top: 1.5rem; width: 2.75rem; height: 2.75rem; z-index: -1; }
+.ui-modal--default { --tone: var(--ui-muted-foreground); } .ui-modal--success { --tone: var(--ui-success); } .ui-modal--info { --tone: var(--ui-primary); } .ui-modal--warning { --tone: var(--ui-warning); } .ui-modal--error { --tone: var(--ui-error); }
+.ui-modal__text { display: flex; flex-direction: column; gap: var(--ui-space-xs); align-self: stretch; }
+.ui-modal__desc { color: var(--ui-muted-foreground); }
+.ui-modal__actions { display: flex; gap: var(--ui-space-sm); align-self: stretch; }
+.ui-modal__actions .ui-btn { flex: 1 1 auto; }
+.ui-modal__close { position: absolute; top: 1rem; right: 1rem; width: 2rem; height: 2rem; display: inline-flex; align-items: center; justify-content: center; border-radius: var(--ui-radius-sm); color: var(--ui-muted-foreground); }
+@media (hover: hover) and (pointer: fine) { .ui-modal__close:hover { background: var(--ui-muted); color: var(--ui-foreground); } }
+.ui-modal__close:focus-visible { outline: 2px solid var(--ui-focus-ring); outline-offset: 0; }
+.ui-modal-row { display: flex; justify-content: space-between; gap: var(--ui-space-md); align-self: stretch; }
+.ui-modal-row__label { color: var(--ui-muted-foreground); }
+.ui-modal-option { display: flex; align-items: center; gap: var(--ui-space-sm); align-self: stretch; padding: 0.75rem 1rem; border-radius: var(--ui-radius-sm); background: var(--ui-background); box-shadow: inset 0 0 0 1px var(--ui-border); cursor: pointer; }
+.ui-modal-option.is-selected { background: var(--ui-info-subtle); box-shadow: inset 0 0 0 1px var(--ui-primary); }
+.ui-modal-option__text { display: flex; flex-direction: column; }
+.ui-modal-option__meta { color: var(--ui-muted-foreground); }
+/* mobile: portal modals dock to the bottom as a sheet (design system has `device=mobile` variants; sheet behaviour is an implementation choice) */
+/* Figma device=mobile: bottom sheet, title heading/h4 (18/24), lg (44px) buttons stacked with the primary on top */
+@media (max-width: 640px) {
+  .ui-modal-scrim { align-items: flex-end; padding: 0; }
+  .ui-modal-scrim .ui-modal { width: 100% !important; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+  .ui-modal__text h2 { font-size: var(--ui-font-size-18); line-height: var(--ui-line-height-24); }
+  .ui-modal__actions { flex-direction: column-reverse; }
+  .ui-modal__actions .ui-btn { flex: none; width: 100%; height: var(--ui-size-control-lg); padding: 0.75rem 1.5rem; }
+}
+
+/* enter/exit — modals stay centred (never origin-aware); scale from .96 (never 0) + fade; exit is faster */
+.ui-modal-scrim { transition: opacity var(--ui-duration-modal) var(--ui-ease-out); }
+.ui-modal-scrim[data-state="closed"] { opacity: 0; transition-duration: var(--ui-duration-exit); }
+.ui-modal[data-state="closed"] { opacity: 0; transform: scale(.96); transition-duration: var(--ui-duration-exit); }
+@media (max-width: 640px) {
+  .ui-modal-scrim .ui-modal { transition: transform var(--ui-duration-sheet) var(--ui-ease-drawer); }
+  .ui-modal-scrim .ui-modal[data-state="closed"] { opacity: 1; transform: translateY(100%); }
+}
+@media (prefers-reduced-motion: reduce) { .ui-modal, .ui-modal[data-state="closed"] { transform: none !important; } }

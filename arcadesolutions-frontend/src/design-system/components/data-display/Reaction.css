@@ -1,0 +1,9 @@
+.ui-reaction { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 1.25rem; height: 1.25rem; padding: 0; border-radius: 6.1875rem; background: #fff0c4; color: var(--ui-foreground); transition: transform var(--ui-duration-fast) var(--ui-ease-out); }
+/* Per-type fills are raw hex values in design system (no palette tokens) */
+.ui-reaction--heart { background: #ffc4c4; }
+.ui-reaction--celebration { background: #f3c4ff; }
+.ui-reaction--eyes { background: #fedcc3; }
+.ui-reaction--pray { background: #e2ffc4; }
+@media (hover: hover) and (pointer: fine) { .ui-reaction:hover { transform: scale(1.08); } }
+.ui-reaction:focus-visible { outline: 2px solid var(--ui-focus-ring); outline-offset: 2px; }
+.ui-reaction.is-selected { box-shadow: 0 0 0 2px var(--ui-primary); }

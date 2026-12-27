@@ -1,0 +1,68 @@
+/* Button — design system component set `button` (type × state × size × icon-position) */
+.ui-btn {
+  position: relative; overflow: hidden; isolation: isolate;
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--ui-space-xs);
+  border-radius: var(--ui-radius-md);
+  background: transparent; color: var(--ui-primary);
+  white-space: nowrap; user-select: none;
+  transition: background-color var(--ui-duration-fast) var(--ui-ease-out), box-shadow var(--ui-duration-fast) var(--ui-ease-out), transform var(--ui-duration-press) var(--ui-ease-out);
+}
+/* press feedback: the interface "hears" the click (scale .97, per motion guidance) */
+.ui-btn:not(:disabled):active { transform: scale(.97); }
+.ui-btn--md { height: var(--ui-size-control-md); padding: 0.5rem 1rem; }
+.ui-btn--lg { height: var(--ui-size-control-lg); padding: 0.75rem 1.5rem; }
+.ui-btn--md.ui-btn--icon-only { width: var(--ui-size-control-md); padding: 0; }
+.ui-btn--lg.ui-btn--icon-only { width: var(--ui-size-control-lg); padding: 0; }
+/* label text and any inline icon/badge children sit on one centre line */
+.ui-btn__label { display: inline-flex; align-items: center; gap: var(--ui-space-xs); }
+.ui-btn:focus-visible { outline: none; }
+
+/*
+ * Hover glow (design system `hover-glow`): a white radial-gradient ellipse — enlarged to 150px on md, 200px on lg (design: 102/132px) — layer opacity 60%,
+ * stops 42% → 14% (at 55%) → 0% (at the ellipse edge). design system's radial gradient ends exactly at the ellipse edge,
+ * so the CSS uses `closest-side` (the default `farthest-corner` left the gradient opaque at the clip = a hard ring).
+ * A layer blur softens it further; design system exposes no blur radius on this node, so it is a token you can tune.
+ * It follows the pointer and defaults to the centre.
+ */
+.ui-btn { --ui-glow-size: 150px; --ui-glow-blur: 24px; }
+.ui-btn--lg { --ui-glow-size: 200px; }
+.ui-btn__glow {
+  position: absolute; z-index: -1; pointer-events: none; opacity: 0;
+  width: var(--ui-glow-size); height: var(--ui-glow-size);
+  left: calc(var(--ui-gx, 50%) - var(--ui-glow-size) / 2); top: calc(var(--ui-gy, 50%) - var(--ui-glow-size) / 2);
+  background: radial-gradient(closest-side, rgba(255,255,255,.42) 0%, rgba(255,255,255,.14) 55%, rgba(255,255,255,0) 100%);
+  filter: blur(var(--ui-glow-blur));
+  transition: opacity var(--ui-duration-base) var(--ui-ease-out);
+  will-change: opacity; transform: translateZ(0);
+}
+/*
+ * Keep the glow and the content above it on permanent compositing layers. Without this the browser promotes the glow
+ * only once it becomes visible and re-rasterises the label / icon on top of it — a sub-pixel text shift at hover start.
+ */
+.ui-btn > .ui-btn__label, .ui-btn > .ui-icon, .ui-btn > .ui-loading-icon { position: relative; transform: translateZ(0); backface-visibility: hidden; }
+@media (hover: hover) and (pointer: fine) { .ui-btn:not(:disabled):hover .ui-btn__glow { opacity: .6; } }
+
+/* primary */
+.ui-btn--primary { background: var(--ui-primary); color: var(--ui-white); }
+.ui-btn--primary:focus-visible { box-shadow: inset 0 0 0 2px var(--ui-primary-300); }
+.ui-btn--primary:disabled:not(.ui-btn--loading) { background: var(--ui-disabled-background); color: var(--ui-disabled-foreground); }
+/* destructive */
+.ui-btn--destructive { background: var(--ui-error); color: var(--ui-white); }
+.ui-btn--destructive:focus-visible { box-shadow: inset 0 0 0 2px var(--ui-red-200); }
+.ui-btn--destructive:disabled:not(.ui-btn--loading) { background: var(--ui-red-50); color: var(--ui-red-300); }
+/* outline */
+.ui-btn--outline { background: var(--ui-background); color: var(--ui-primary); box-shadow: inset 0 0 0 1px var(--ui-border); }
+@media (hover: hover) and (pointer: fine) { .ui-btn--outline:not(:disabled):hover { background: var(--ui-primary-50); } }
+.ui-btn--outline:focus-visible { box-shadow: inset 0 0 0 2px var(--ui-primary-600); }
+.ui-btn--outline:disabled:not(.ui-btn--loading) { box-shadow: inset 0 0 0 1px var(--ui-disabled-border); color: var(--ui-disabled-foreground); }
+/* secondary-destructive */
+.ui-btn--secondary-destructive { background: var(--ui-background); color: var(--ui-error); box-shadow: inset 0 0 0 1px var(--ui-red-200); }
+@media (hover: hover) and (pointer: fine) { .ui-btn--secondary-destructive:not(:disabled):hover { background: var(--ui-red-50); } }
+.ui-btn--secondary-destructive:focus-visible { box-shadow: inset 0 0 0 2px var(--ui-error); }
+.ui-btn--secondary-destructive:disabled:not(.ui-btn--loading) { box-shadow: inset 0 0 0 1px var(--ui-red-100); color: var(--ui-red-300); }
+/* tertiary */
+.ui-btn--tertiary { background: transparent; color: var(--ui-primary); }
+@media (hover: hover) and (pointer: fine) { .ui-btn--tertiary:not(:disabled):hover .ui-btn__label { box-shadow: 0 1px 0 0 var(--ui-primary); } }
+.ui-btn--tertiary:focus-visible { box-shadow: inset 0 0 0 2px var(--ui-primary); }
+.ui-btn--tertiary:disabled:not(.ui-btn--loading) { color: var(--ui-disabled-foreground); }
+.ui-btn--loading { cursor: progress; }

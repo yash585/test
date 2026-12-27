@@ -1,0 +1,8 @@
+.ui-breadcrumb ol { display: flex; align-items: flex-end; gap: var(--ui-space-xs); margin: 0; padding: 0; list-style: none; }
+.ui-breadcrumb li { display: inline-flex; align-items: flex-end; gap: var(--ui-space-xs); }
+.ui-breadcrumb__sep { color: var(--ui-muted-foreground); }
+.ui-breadcrumb__item { display: inline-flex; align-items: center; gap: 0.25rem; color: var(--ui-muted-foreground); text-decoration: none; border-radius: var(--ui-radius-xs); }
+@media (hover: hover) and (pointer: fine) { a.ui-breadcrumb__item:hover, button.ui-breadcrumb__item:hover { color: var(--ui-foreground); } }
+.ui-breadcrumb__item:focus-visible { outline: 2px solid var(--ui-focus-ring); outline-offset: 2px; }
+.ui-breadcrumb__item.is-current { color: var(--ui-foreground); }
+.ui-breadcrumb--compact .ui-breadcrumb__item { color: var(--ui-muted-foreground); }

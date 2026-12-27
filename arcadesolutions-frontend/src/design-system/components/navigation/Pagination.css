@@ -1,0 +1,30 @@
+.ui-pagination { display: flex; align-items: center; justify-content: space-between; gap: var(--ui-space-md); }
+.ui-pagination__end { display: flex; align-items: center; gap: var(--ui-space-xs); }
+.ui-page-goto { width: 4.25rem; padding: 0 0.5rem; text-align: center; border: 0; outline: 0; }
+.ui-page-goto:focus { box-shadow: inset 0 0 0 2px var(--ui-primary); }
+.ui-pagination__pages { display: flex; align-items: center; gap: var(--ui-space-xs); }
+.ui-pagination__summary { color: var(--ui-muted-foreground); }
+.ui-page-item { transition: background-color var(--ui-duration-fast) var(--ui-ease-out), color var(--ui-duration-fast) var(--ui-ease-out); width: 2rem; height: 2rem; display: inline-flex; align-items: center; justify-content: center; border-radius: var(--ui-radius-sm); color: var(--ui-muted-foreground); }
+.ui-page-item.is-ellipsis { pointer-events: none; }
+@media (hover: hover) and (pointer: fine) { button.ui-page-item:not(:disabled):not(.is-active):hover { background: var(--ui-neutral-subtle); color: var(--ui-foreground); } }
+.ui-page-item:focus-visible { outline: 0; color: var(--ui-foreground); box-shadow: inset 0 0 0 2px var(--ui-focus-ring); }
+.ui-page-item.is-active { background: var(--ui-primary); color: var(--ui-white); }
+.ui-page-item:disabled { color: var(--ui-disabled-foreground); }
+.ui-page-btn { transition: background-color var(--ui-duration-fast) var(--ui-ease-out), transform var(--ui-duration-press) var(--ui-ease-out); display: inline-flex; align-items: center; justify-content: center; gap: var(--ui-space-xs); height: 2rem; padding: 0 1rem; border-radius: var(--ui-radius-md); }
+.ui-page-btn--icon { width: 2rem; padding: 0; }
+.ui-page-btn--outline { background: var(--ui-background); color: var(--ui-primary); box-shadow: inset 0 0 0 1px var(--ui-border); }
+@media (hover: hover) and (pointer: fine) { .ui-page-btn--outline:not(:disabled):hover { background: var(--ui-primary-50); } }
+.ui-page-btn--primary { background: var(--ui-primary); color: var(--ui-white); }
+@media (hover: hover) and (pointer: fine) { .ui-page-btn--primary:not(:disabled):hover { background: var(--ui-primary-hover); } }
+.ui-page-btn:focus-visible { outline: 2px solid var(--ui-focus-ring); outline-offset: 2px; }
+.ui-page-btn:disabled { background: var(--ui-disabled-background); color: var(--ui-disabled-foreground); box-shadow: none; }
+.ui-dots { display: inline-flex; align-items: center; gap: 0.25rem; }
+.ui-dots__dot { transition: width var(--ui-duration-base) var(--ui-ease-in-out), background-color var(--ui-duration-base) var(--ui-ease-out); width: 0.5rem; height: 0.5rem; padding: 0; border-radius: var(--ui-radius-full); background: var(--ui-neutral-300); }
+.ui-dots__dot.is-current { background: var(--ui-primary); }
+.ui-dots__dot:focus-visible { outline: 2px solid var(--ui-focus-ring); outline-offset: 2px; }
+.ui-dots--inverse { padding: 0.25rem 0.5rem; border-radius: var(--ui-radius-full); background: rgba(0, 0, 0, 0.32); }
+.ui-dots--inverse .ui-dots__dot { background: rgba(255, 255, 255, 0.5); }
+.ui-dots--inverse .ui-dots__dot.is-current { background: var(--ui-white); }
+.ui-dots--pill .ui-dots__dot.is-current { width: 1.5rem; }
+.ui-page-btn:not(:disabled):active { transform: scale(.97); }
+@media (prefers-reduced-motion: reduce) { .ui-dots__dot, .ui-page-btn { transition-property: background-color; } }

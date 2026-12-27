@@ -1,0 +1,42 @@
+/* Shared by Input, Textarea, Select, NumberStepper, OtpInput — design system `input` / `select` / `field-required` */
+.ui-field { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
+.ui-field__label-row { display: flex; align-items: baseline; gap: 0.25rem; }
+.ui-field--center .ui-field__label-row { align-items: center; }
+/* Label weight/size come from ui-text-body-label (design system body/label, Medium) */
+.ui-field__label { color: var(--ui-foreground); }
+.ui-field__label.is-disabled { color: var(--ui-disabled-foreground); }
+.ui-field__required { color: var(--ui-error); }
+.ui-field__optional { color: var(--ui-muted-foreground); }
+.ui-field__stack { display: flex; flex-direction: column; gap: 0.25rem; position: relative; }
+.ui-field__hint { color: var(--ui-muted-foreground); }
+.ui-field__hint.is-success { color: var(--ui-success); }
+.ui-field__hint.is-warning { color: var(--ui-warning); }
+.ui-field__hint.is-error { color: var(--ui-error); }
+.ui-field__hint.is-disabled { color: var(--ui-disabled-foreground); }
+
+/* the bordered box. Strokes are drawn inside (inset shadow) exactly like design system's INSIDE strokes. */
+.ui-field__box {
+  display: flex; align-items: center; gap: var(--ui-space-xs);
+  min-height: var(--ui-size-field-md); padding: 0.5rem 1rem;
+  background: var(--ui-background); border-radius: var(--ui-radius-md);
+  box-shadow: inset 0 0 0 var(--ui-border-width-default) var(--ui-border);
+  color: var(--ui-foreground);
+  transition: box-shadow var(--ui-duration-fast) var(--ui-ease-out);
+}
+@media (hover: hover) and (pointer: fine) { .ui-field__box:hover:not(.is-disabled) { box-shadow: inset 0 0 0 var(--ui-border-width-default) var(--ui-border-hover); } }
+.ui-field__box:focus-within:not(.is-disabled), .ui-field__box.is-focus { box-shadow: inset 0 0 0 var(--ui-border-width-strong) var(--ui-primary); }
+.ui-field__box.is-active, .ui-field__box.is-open { box-shadow: inset 0 0 0 var(--ui-border-width-default) var(--ui-primary); }
+.ui-field__box.is-success { box-shadow: inset 0 0 0 var(--ui-border-width-default) var(--ui-success); }
+.ui-field__box.is-warning { box-shadow: inset 0 0 0 var(--ui-border-width-default) var(--ui-warning); }
+.ui-field__box.is-error { box-shadow: inset 0 0 0 var(--ui-border-width-default) var(--ui-error); }
+.ui-field__box.is-disabled { box-shadow: inset 0 0 0 var(--ui-border-width-default) var(--ui-disabled-border); color: var(--ui-disabled-foreground); }
+.ui-field__control {
+  flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; padding: 0; width: 100%;
+  color: var(--ui-foreground); /* type from ui-text-body-large on the element */
+  caret-color: var(--ui-primary);
+}
+.ui-field__control::placeholder { color: var(--ui-muted-foreground); opacity: 1; }
+.ui-field__control:disabled { color: var(--ui-disabled-foreground); cursor: not-allowed; }
+.ui-field__control:disabled::placeholder { color: var(--ui-disabled-foreground); }
+.ui-field__addon { color: var(--ui-muted-foreground); font-size: var(--ui-font-size-16); line-height: var(--ui-line-height-20); flex-shrink: 0; display: inline-flex; align-items: center; gap: 0.25rem; }
+.ui-field__box.is-disabled .ui-field__addon { color: var(--ui-disabled-foreground); }

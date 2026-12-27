@@ -1,0 +1,18 @@
+.ui-cal { flex-shrink: 0; display: flex; flex-direction: column; gap: var(--ui-space-sm); width: 21.5rem; padding: var(--ui-space-md); border-radius: var(--ui-radius-lg); background: var(--ui-background); box-shadow: inset 0 0 0 1px var(--ui-border); }
+.ui-cal__header { display: flex; align-items: center; justify-content: space-between; height: 2rem; }
+.ui-cal__title { flex: 1; text-align: center; }
+.ui-cal__nav { width: 2rem; height: 2rem; display: inline-flex; align-items: center; justify-content: center; border-radius: var(--ui-radius-sm); color: var(--ui-foreground); }
+@media (hover: hover) and (pointer: fine) { .ui-cal__nav:hover { background: var(--ui-muted); } }
+.ui-cal__nav:focus-visible { outline: 2px solid var(--ui-focus-ring); outline-offset: 2px; }
+.ui-cal__weekdays, .ui-cal__grid { display: grid; grid-template-columns: repeat(7, 40px); justify-content: center; }
+.ui-cal__wd { height: 1.5rem; display: flex; align-items: center; justify-content: center; color: var(--ui-muted-foreground); }
+.ui-cal-day { width: 2.5rem; height: 2.5rem; display: inline-flex; align-items: center; justify-content: center; border-radius: var(--ui-radius-md); color: var(--ui-foreground); }
+@media (hover: hover) and (pointer: fine) { .ui-cal-day:not(:disabled):not(.is-selected):not(.is-range-start):not(.is-range-end):hover { background: var(--ui-muted); } }
+.ui-cal-day:focus-visible { outline: 2px solid var(--ui-focus-ring); outline-offset: 0; position: relative; z-index: 1; }
+.ui-cal-day.is-today { box-shadow: inset 0 0 0 1px var(--ui-primary); color: var(--ui-primary); }
+.ui-cal-day.is-selected, .ui-cal-day.is-range-start, .ui-cal-day.is-range-end { background: var(--ui-primary); color: var(--ui-white); }
+.ui-cal-day.is-range-start { border-radius: var(--ui-radius-md) 0 0 var(--ui-radius-md); }
+.ui-cal-day.is-range-end { border-radius: 0 var(--ui-radius-md) var(--ui-radius-md) 0; }
+.ui-cal-day.is-in-range { background: var(--ui-primary-50); border-radius: 0; }
+.ui-cal-day.is-outside { color: var(--ui-muted-foreground); }
+.ui-cal-day.is-disabled { color: var(--ui-disabled-foreground); }

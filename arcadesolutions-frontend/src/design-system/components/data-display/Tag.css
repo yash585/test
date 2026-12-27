@@ -1,0 +1,6 @@
+.ui-tag { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.25rem 0.25rem 0.25rem 0.5rem; border-radius: var(--ui-radius-sm); background: var(--ui-muted); color: var(--ui-foreground); }
+.ui-tag__remove { display: inline-flex; color: var(--ui-muted-foreground); border-radius: var(--ui-radius-xs); }
+@media (hover: hover) and (pointer: fine) { .ui-tag__remove:hover:not(:disabled) { color: var(--ui-foreground); } }
+.ui-tag__remove:focus-visible { outline: 2px solid var(--ui-focus-ring); outline-offset: 1px; }
+.ui-tag.is-disabled { background: var(--ui-disabled-background); color: var(--ui-disabled-foreground); }
+.ui-tag.is-disabled .ui-tag__remove { color: var(--ui-disabled-foreground); }
